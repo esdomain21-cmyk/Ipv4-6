@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPv4 & IPv6 Crash Course</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0b0f19;
+        color: #e6e6e6;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        padding: 20px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .block {
+        background: #151b2b;
+        margin: 15px 0;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .title {
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #00c6ff;
+    }
+
+    .content {
+        display: none;
+        margin-top: 10px;
+        line-height: 1.5;
+    }
+
+    .question {
+        background: #1f2a44;
+        padding: 8px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    .answer {
+        display: none;
+        margin-top: 5px;
+        color: #00ff99;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 5px 10px;
+        border: none;
+        background: #00c6ff;
+        color: black;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #00ffcc;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-size: 12px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+IPv4 & IPv6 Crash Course (2 Hour Mastery)
+</header>
+
+<div class="container">
+
+<!-- BLOCK 1 -->
+<div class="block">
+<div class="title" onclick="toggle(this)">0–30 min: IPv4 Basics</div>
+<div class="content">
+<p>IPv4 addresses identify devices on a network.</p>
+
+<p><b>Core idea:</b></p>
+<p>Hosts = 2^n - 2 (n = host bits)</p>
+
+<p><b>Example:</b> /26</p>
+<p>32 - 26 = 6 host bits → 2^6 - 2 = 62 hosts</p>
+
+<div class="question">
+Q1: How many hosts in /27?
+<div class="answer">30 hosts</div>
+</div>
+
+<button onclick="reveal(this)">Show Answer</button>
+</div>
+</div>
+
+<!-- BLOCK 2 -->
+<div class="block">
+<div class="title" onclick="toggle(this)">30–60 min: Subnetting Speed</div>
+<div class="content">
+<p><b>FAST METHOD:</b> Block size = 256 - subnet value</p>
+
+<p>Example:</p>
+<p>/27 → 255.255.255.224</p>
+<p>256 - 224 = 32 (block size)</p>
+
+<p>Ranges:</p>
+<p>0–31, 32–63, 64–95...</p>
+
+<div class="question">
+Q: /28 block size?
+<div class="answer">16</div>
+</div>
+
+<button onclick="reveal(this)">Show Answer</button>
+</div>
+</div>
+
+<!-- BLOCK 3 -->
+<div class="block">
+<div class="title" onclick="toggle(this)">60–90 min: IPv6 Basics</div>
+<div class="content">
+<p>IPv6 is massive, so we simplify it.</p>
+
+<p><b>Formula:</b></p>
+<p>2^(128 - prefix)</p>
+
+<p><b>Key sizes:</b></p>
+<ul>
+<li>/64 = normal network</li>
+<li>/48 = large allocation</li>
+<li>/128 = single device</li>
+</ul>
+
+<div class="question">
+Q: /48 → /64 gives how many subnets?
+<div class="answer">65,536</div>
+</div>
+
+<button onclick="reveal(this)">Show Answer</button>
+</div>
+</div>
+
+<!-- BLOCK 4 -->
+<div class="block">
+<div class="title" onclick="toggle(this)">90–120 min: Mock Test</div>
+<div class="content">
+
+<p><b>IPv4:</b></p>
+<p>1. 192.168.1.77/27 → network?</p>
+<p>2. 10.0.0.130/26 → range?</p>
+
+<p><b>IPv6:</b></p>
+<p>3. /56 → /64 splits?</p>
+
+<button onclick="revealAnswers()">Show All Answers</button>
+
+<div class="answer" id="answers">
+<p>1. 192.168.1.64</p>
+<p>2. 10.0.0.128–191</p>
+<p>3. 256 subnets</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer>
+Built for fast learning — IPv4 + IPv6 mastery in 2 hours
+</footer>
+
+<script>
+function toggle(el){
+    let content = el.nextElementSibling;
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+function reveal(btn){
+    let ans = btn.previousElementSibling.querySelector(".answer");
+    ans.style.display = "block";
+}
+
+function revealAnswers(){
+    document.getElementById("answers").style.display = "block";
+}
+</script>
+
+</body>
+</html>
